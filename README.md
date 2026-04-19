@@ -25,7 +25,7 @@ Instaladas via `npx skills add` nos seus projetos:
 
 ## Skills internas (workflow deste repositório)
 
-Usadas apenas para gerenciar o próprio toolkit — não são exportadas via `npx skills add`:
+Ficam em `.claude/skills/` — usadas apenas para gerenciar o próprio toolkit, não são exportadas via `npx skills add`:
 
 | Skill | Descrição |
 |-------|-----------|
