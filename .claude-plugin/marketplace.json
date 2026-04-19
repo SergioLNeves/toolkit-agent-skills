@@ -1,0 +1,17 @@
+{
+  "name": "SergioLNeves",
+  "owner": { "name": "Sergio Luiz Neves Rodrigues" },
+  "metadata": {
+    "description": "Skills pessoais de Sergio para Claude Code, Copilot e outros agentes (frontend, arquitetura, UI)."
+  },
+  "plugins": [
+    {
+      "name": "toolkit-agent-skills",
+      "source": ".",
+      "skills": [
+        "./skills/(frontend)/architecture",
+        "./skills/(frontend)/shadcn"
+      ]
+    }
+  ]
+}
