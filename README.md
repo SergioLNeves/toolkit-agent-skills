@@ -20,6 +20,7 @@ npx skills add SergioLNeves/toolkit-agent-skills -a claude-code
 |-------|-----------|-----------|
 | `architecture` | frontend | Container Pattern — arquitetura React em 5 camadas |
 | `shadcn` | frontend | Gerenciamento de componentes shadcn/ui |
+| `add-skill` | workflow | Adiciona e registra novas skills no repositório |
 
 ## Adicionar nova skill
 
