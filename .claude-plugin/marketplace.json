@@ -10,7 +10,11 @@
       "source": ".",
       "skills": [
         "./skills/(frontend)/architecture",
-        "./skills/(frontend)/shadcn"
+        "./skills/(frontend)/shadcn",
+        "./skills/(obsidian)/defuddle",
+        "./skills/(obsidian)/json-canvas",
+        "./skills/(obsidian)/obsidian-bases",
+        "./skills/(obsidian)/obsidian-markdown"
       ]
     }
   ]

@@ -22,6 +22,10 @@ Instaladas via `npx skills add` nos seus projetos:
 |-------|-----------|-----------|
 | `architecture` | frontend | Container Pattern — arquitetura React em 5 camadas |
 | `shadcn` | frontend | Gerenciamento de componentes shadcn/ui |
+| `defuddle` | obsidian | Extrai markdown limpo de páginas web via Defuddle CLI |
+| `json-canvas` | obsidian | Cria e edita arquivos `.canvas` do Obsidian |
+| `obsidian-bases` | obsidian | Cria e edita Obsidian Bases (`.base`) com views e filtros |
+| `obsidian-markdown` | obsidian | Markdown Obsidian com wikilinks, callouts e embeds |
 
 ## Skills internas (workflow deste repositório)
 
@@ -32,6 +36,8 @@ Ficam em `.claude/skills/` — usadas apenas para gerenciar o próprio toolkit, 
 | `add-skill` | Instala skill existente ou abre PR para criar uma nova |
 | `github-connect` | Instala gh CLI, autentica e configura remote do toolkit |
 | `toolkit-pr` | Abre PR no GitHub para contribuir uma nova skill |
+| `cloud-login` | Configura autenticação rclone com provedor de nuvem |
+| `vault-sync` | Sincroniza o Obsidian Vault com a nuvem configurada |
 
 ## Adicionar nova skill exportável
 
