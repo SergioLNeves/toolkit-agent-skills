@@ -10,10 +10,7 @@
       "source": ".",
       "skills": [
         "./skills/(frontend)/architecture",
-        "./skills/(frontend)/shadcn",
-        "./skills/(workflow)/add-skill",
-        "./skills/(workflow)/github-connect",
-        "./skills/(workflow)/toolkit-pr"
+        "./skills/(frontend)/shadcn"
       ]
     }
   ]

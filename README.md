@@ -16,15 +16,24 @@ npx skills add SergioLNeves/toolkit-agent-skills -a claude-code
 
 ## Skills disponíveis
 
+Instaladas via `npx skills add` nos seus projetos:
+
 | Skill | Categoria | Descrição |
 |-------|-----------|-----------|
 | `architecture` | frontend | Container Pattern — arquitetura React em 5 camadas |
 | `shadcn` | frontend | Gerenciamento de componentes shadcn/ui |
-| `add-skill` | workflow | Instala skill existente ou abre PR para criar uma nova |
-| `github-connect` | workflow | Instala gh CLI, autentica e configura remote do toolkit |
-| `toolkit-pr` | workflow | Abre PR no GitHub para contribuir uma nova skill |
 
-## Adicionar nova skill
+## Skills internas (workflow deste repositório)
+
+Usadas apenas para gerenciar o próprio toolkit — não são exportadas via `npx skills add`:
+
+| Skill | Descrição |
+|-------|-----------|
+| `add-skill` | Instala skill existente ou abre PR para criar uma nova |
+| `github-connect` | Instala gh CLI, autentica e configura remote do toolkit |
+| `toolkit-pr` | Abre PR no GitHub para contribuir uma nova skill |
+
+## Adicionar nova skill exportável
 
 1. Crie `skills/(<categoria>)/<nome-skill>/SKILL.md` com frontmatter YAML válido.
 2. Registre o caminho em `.claude-plugin/marketplace.json` na lista `plugins[0].skills`.

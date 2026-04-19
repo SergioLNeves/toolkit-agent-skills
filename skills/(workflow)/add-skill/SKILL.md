@@ -97,7 +97,10 @@ Regras:
 - Corpo do SKILL.md: imperativo, escrito para o agente, não para humanos
 - Máximo ~500 linhas por SKILL.md
 
-### B.3 — Registrar no marketplace.json
+### B.3 — Registrar no marketplace.json (somente skills exportáveis)
+
+Skills internas de workflow do repositório **não** entram no marketplace.json.
+Apenas registrar se a skill for destinada a ser instalada em outros projetos via `npx skills add`.
 
 Adicionar em `.claude-plugin/marketplace.json` → `plugins[0].skills`:
 ```json
@@ -106,7 +109,10 @@ Adicionar em `.claude-plugin/marketplace.json` → `plugins[0].skills`:
 
 ### B.4 — Atualizar README.md
 
-Adicionar linha na tabela "Skills disponíveis":
+- Se a skill for **exportável**: adicionar na tabela "Skills disponíveis".
+- Se for **interna** (workflow do toolkit): adicionar na tabela "Skills internas".
+
+Formato da linha:
 ```markdown
 | `<nome>` | <categoria> | <descrição curta> |
 ```
