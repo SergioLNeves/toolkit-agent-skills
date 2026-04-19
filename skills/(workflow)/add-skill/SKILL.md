@@ -1,102 +1,126 @@
 ---
 name: add-skill
 description: >
-  Adiciona uma nova skill ao repositório toolkit-agent-skills seguindo o
-  formato padrão obrigatório: cria SKILL.md com frontmatter YAML correto,
-  registra o caminho em .claude-plugin/marketplace.json e adiciona a linha
-  na tabela do README.md.
-  Use ao criar uma skill nova neste repositório, registrar uma skill existente,
-  ou corrigir frontmatter de um SKILL.md já existente.
-  Trigger examples: "adicionar skill", "criar skill", "nova skill",
-  "registrar skill", "add skill to toolkit".
-  Do NOT use para instalar skills em outros projetos (use npx skills add).
+  Gerencia o ciclo de vida completo de uma skill: verifica se já existe
+  localmente, instala do toolkit se disponível, ou abre PR no GitHub para
+  contribuir uma skill nova que ainda não existe no repositório.
+  Use ao querer usar, instalar ou criar qualquer skill de agente.
+  Trigger examples: "adicionar skill", "instalar skill", "criar skill",
+  "preciso de uma skill para X", "nova skill", "add skill", "quero a skill Y".
+  Do NOT use para instalar pacotes npm, gems ou dependências de projeto.
 ---
 
-# Adicionar nova skill ao toolkit-agent-skills
+# add-skill — Ciclo completo de uma skill
 
-Sempre que uma skill nova for adicionada a este repositório, os três passos
-abaixo devem ser executados juntos. Nunca faça um sem os outros dois.
+Siga o fluxo de decisão abaixo em ordem. Nunca pule etapas.
 
 ---
 
-## Passo 1 — Criar o SKILL.md com frontmatter obrigatório
+## Fluxo de decisão
 
-Caminho: `skills/(<categoria>)/<nome-kebab-case>/SKILL.md`
+```
+Skill X solicitada
+       │
+       ▼
+1. Existe localmente?
+   ~/.claude/skills/<X>/   (global)
+   .claude/skills/<X>/     (projeto atual)
+       │
+   SIM ──► Informar que a skill já está disponível. Nada a fazer.
+       │
+      NÃO
+       │
+       ▼
+2. Existe no toolkit remoto?
+   gh api repos/SergioLNeves/toolkit-agent-skills/contents/skills \
+     | jq '.[].name'
+       │
+   SIM ──► Instalar: npx skills add SergioLNeves/toolkit-agent-skills
+           (ver Passo A abaixo)
+       │
+      NÃO
+       │
+       ▼
+3. Criar localmente + abrir PR
+   (ver Passo B abaixo, depois acionar toolkit-pr)
+```
 
-Categorias existentes: `(frontend)`, `(workflow)`. Crie uma nova se necessário.
+---
 
-O frontmatter YAML **deve** conter exatamente estes campos:
+## Passo A — Instalar skill existente do toolkit
+
+```bash
+# Instalar todas as skills do toolkit no projeto atual
+npx skills add SergioLNeves/toolkit-agent-skills
+
+# Ou instalar apenas o agente específico
+npx skills add SergioLNeves/toolkit-agent-skills -a claude-code
+```
+
+Após instalação, verificar:
+```bash
+ls .claude/skills/        # deve conter a pasta da skill instalada
+cat skills-lock.json      # deve listar a skill com sourceType: github
+```
+
+---
+
+## Passo B — Criar nova skill (não existe no toolkit)
+
+### B.1 — Estrutura de arquivos
+
+Criar dentro do repositório local do toolkit:
+`~/Documentos/Projetos/toolkit-agent-skills/skills/(<categoria>)/<nome>/SKILL.md`
+
+Categorias disponíveis: `(frontend)`, `(workflow)`. Criar nova se necessário.
+
+### B.2 — Frontmatter YAML obrigatório
 
 ```yaml
 ---
 name: <nome-kebab-case>
 description: >
-  Descrição em uma ou mais linhas explicando o que a skill faz.
-  Liste os gatilhos de ativação: "Applies when...", "Trigger examples: ...".
-  Inclua também o que NÃO deve ativar: "Do NOT use for...".
+  Uma ou duas frases descrevendo o que a skill faz.
+  Liste gatilhos explícitos: "Trigger examples: frase1, frase2".
+  Liste exclusões: "Do NOT use for X".
 ---
 ```
 
-Campos opcionais (use quando aplicável):
-
+Campos opcionais:
 ```yaml
-user-invocable: true          # true se pode ser chamada via /nome-da-skill
-allowed-tools: Bash(cmd *)    # whitelist de comandos Bash liberados pela skill
+user-invocable: true           # skill invocável via /nome
+allowed-tools: Bash(cmd *)     # comandos Bash liberados
 ```
 
-Regras do frontmatter:
+Regras:
 - `name` deve ser idêntico ao nome da pasta (kebab-case)
-- `description` deve ter frases de gatilho explícitas para o harness ativar corretamente
-- O corpo do SKILL.md (abaixo do frontmatter) deve ser imperativo, escrito para agentes, não para humanos
+- Corpo do SKILL.md: imperativo, escrito para o agente, não para humanos
+- Máximo ~500 linhas por SKILL.md
 
----
+### B.3 — Registrar no marketplace.json
 
-## Passo 2 — Registrar em `.claude-plugin/marketplace.json`
-
-Adicione o caminho da nova skill na lista `plugins[0].skills`:
-
+Adicionar em `.claude-plugin/marketplace.json` → `plugins[0].skills`:
 ```json
-{
-  "plugins": [
-    {
-      "skills": [
-        "./skills/(frontend)/architecture",
-        "./skills/(frontend)/shadcn",
-        "./skills/(workflow)/add-skill",
-        "./skills/(<categoria>)/<nome-nova-skill>"   ← adicionar aqui
-      ]
-    }
-  ]
-}
+"./skills/(<categoria>)/<nome>"
 ```
 
-O caminho deve ser relativo à raiz do repositório e usar `/` como separador.
+### B.4 — Atualizar README.md
+
+Adicionar linha na tabela "Skills disponíveis":
+```markdown
+| `<nome>` | <categoria> | <descrição curta> |
+```
+
+### B.5 — Abrir PR
+
+Após criar os arquivos, acionar a skill `toolkit-pr` para criar o pull request.
 
 ---
 
-## Passo 3 — Atualizar a tabela no `README.md`
+## Checklist final
 
-Adicione uma linha na tabela "Skills disponíveis" seguindo o formato:
-
-```markdown
-| `<nome>` | <categoria sem parênteses> | <descrição curta em português> |
-```
-
-Exemplo:
-```markdown
-| `add-skill` | workflow | Adiciona e registra novas skills no repositório |
-```
-
-A coluna `categoria` não deve conter os parênteses — escreva `frontend`, não `(frontend)`.
-
----
-
-## Checklist de verificação
-
-Antes de commitar, confirme:
-
-- [ ] `skills/(<categoria>)/<nome>/SKILL.md` existe e tem frontmatter YAML válido
-- [ ] `name` no frontmatter é idêntico ao nome da pasta
-- [ ] `.claude-plugin/marketplace.json` contém o novo caminho em `plugins[0].skills`
-- [ ] `README.md` tem a nova linha na tabela "Skills disponíveis"
-- [ ] Commit segue Conventional Commits: `feat(skills): add <nome> skill`
+- [ ] Skill não existe localmente nem no toolkit (fluxo B) OU existe no toolkit e foi instalada (fluxo A)
+- [ ] Se fluxo B: `SKILL.md` criado com frontmatter YAML válido
+- [ ] Se fluxo B: caminho registrado em `marketplace.json`
+- [ ] Se fluxo B: linha adicionada no `README.md`
+- [ ] Se fluxo B: PR aberto via skill `toolkit-pr`
