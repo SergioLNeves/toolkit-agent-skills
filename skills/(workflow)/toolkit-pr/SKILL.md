@@ -1,5 +1,6 @@
 ---
 name: toolkit-pr
+tags: [workflow, github, pull-request, contribution, toolkit]
 description: >
   Abre um pull request no repositório SergioLNeves/toolkit-agent-skills
   para adicionar uma skill nova que ainda não existe no toolkit.

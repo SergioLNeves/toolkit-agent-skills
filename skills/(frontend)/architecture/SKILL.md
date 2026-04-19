@@ -1,5 +1,6 @@
 ---
 name: architecture
+tags: [react, typescript, frontend, architecture, container-pattern]
 description: >
   Container Pattern — arquitetura frontend React em 5 camadas
   (Types → Infra → Pages → Routes → Components). Define regras de

@@ -1,5 +1,6 @@
 ---
 name: github-connect
+tags: [workflow, github, cli, authentication, setup]
 description: >
   Instala e autentica o GitHub CLI (gh) na máquina local, configura o
   remote SSH/HTTPS do repositório toolkit-agent-skills e verifica se

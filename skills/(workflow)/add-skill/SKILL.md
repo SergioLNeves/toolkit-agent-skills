@@ -1,5 +1,6 @@
 ---
 name: add-skill
+tags: [workflow, toolkit, skills, meta]
 description: >
   Gerencia o ciclo de vida completo de uma skill: verifica se já existe
   localmente, instala do toolkit se disponível, ou abre PR no GitHub para
@@ -79,12 +80,15 @@ Categorias disponíveis: `(frontend)`, `(workflow)`. Criar nova se necessário.
 ```yaml
 ---
 name: <nome-kebab-case>
+tags: [tag1, tag2, tag3]
 description: >
   Uma ou duas frases descrevendo o que a skill faz.
   Liste gatilhos explícitos: "Trigger examples: frase1, frase2".
   Liste exclusões: "Do NOT use for X".
 ---
 ```
+
+`tags`: lista kebab-case com 2–6 termos (tecnologia, domínio, tipo da skill).
 
 Campos opcionais:
 ```yaml
