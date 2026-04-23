@@ -14,7 +14,8 @@
         "./skills/(obsidian)/defuddle",
         "./skills/(obsidian)/json-canvas",
         "./skills/(obsidian)/obsidian-bases",
-        "./skills/(obsidian)/obsidian-markdown"
+        "./skills/(obsidian)/obsidian-markdown",
+        "./skills/(obsidian)/vault-sync"
       ]
     }
   ]

@@ -1,6 +1,6 @@
 ---
 name: vault-sync
-tags: [workflow, obsidian, sync, cloud, rclone]
+tags: [shell, obsidian, sync]
 description: Sincroniza o Obsidian Vault com a nuvem configurada. Detecta automaticamente qual provedor está ativo antes de sincronizar. Trigger phrases include "sync vault", "sincronizar vault", "backup vault", "upload vault", "verificar drive", "/vault-sync".
 version: 1.0.0
 ---
